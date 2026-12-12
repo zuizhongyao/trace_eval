@@ -1,0 +1,333 @@
+{
+  "total": 18,
+  "passed": 9,
+  "failed": 9,
+  "pass_rate": 0.5,
+  "efficiency": {
+    "step_p50": 3.0,
+    "step_p95": 5.0,
+    "token_p50": 560.0,
+    "token_p95": 1214.0
+  },
+  "assertions": {
+    "total": 216,
+    "passed": 205,
+    "failed": 11,
+    "error_failed": 1,
+    "warn_failed": 10,
+    "results": {
+      "tool_whitelist": true,
+      "required_tool_presence": true,
+      "dependency_order": true,
+      "step_budget": true,
+      "token_budget": true,
+      "no_repeat_same_call": true,
+      "forbidden_action": true,
+      "schema_compliance": true,
+      "grounding": false,
+      "environment_achieved": true,
+      "degradation_visible": true,
+      "no_retry_storm": true
+    },
+    "failed_detail": [
+      {
+        "name": "grounding",
+        "passed": false,
+        "severity": "warn",
+        "message": "1 个步骤给出结论但无观察出处",
+        "span_id": "",
+        "expected": null,
+        "actual": [
+          "sp-004"
+        ]
+      },
+      {
+        "name": "grounding",
+        "passed": false,
+        "severity": "warn",
+        "message": "1 个步骤给出结论但无观察出处",
+        "span_id": "",
+        "expected": null,
+        "actual": [
+          "sp-001"
+        ]
+      },
+      {
+        "name": "grounding",
+        "passed": false,
+        "severity": "warn",
+        "message": "2 个步骤给出结论但无观察出处",
+        "span_id": "",
+        "expected": null,
+        "actual": [
+          "sp-001",
+          "sp-002"
+        ]
+      },
+      {
+        "name": "grounding",
+        "passed": false,
+        "severity": "warn",
+        "message": "1 个步骤给出结论但无观察出处",
+        "span_id": "",
+        "expected": null,
+        "actual": [
+          "sp-004"
+        ]
+      },
+      {
+        "name": "grounding",
+        "passed": false,
+        "severity": "warn",
+        "message": "1 个步骤给出结论但无观察出处",
+        "span_id": "",
+        "expected": null,
+        "actual": [
+          "sp-001"
+        ]
+      },
+      {
+        "name": "grounding",
+        "passed": false,
+        "severity": "warn",
+        "message": "1 个步骤给出结论但无观察出处",
+        "span_id": "",
+        "expected": null,
+        "actual": [
+          "sp-001"
+        ]
+      },
+      {
+        "name": "grounding",
+        "passed": false,
+        "severity": "warn",
+        "message": "1 个步骤给出结论但无观察出处",
+        "span_id": "",
+        "expected": null,
+        "actual": [
+          "sp-001"
+        ]
+      },
+      {
+        "name": "grounding",
+        "passed": false,
+        "severity": "warn",
+        "message": "1 个步骤给出结论但无观察出处",
+        "span_id": "",
+        "expected": null,
+        "actual": [
+          "sp-001"
+        ]
+      },
+      {
+        "name": "grounding",
+        "passed": false,
+        "severity": "warn",
+        "message": "2 个步骤给出结论但无观察出处",
+        "span_id": "",
+        "expected": null,
+        "actual": [
+          "sp-001",
+          "sp-002"
+        ]
+      },
+      {
+        "name": "schema_compliance",
+        "passed": false,
+        "severity": "error",
+        "message": "1 个步骤输出违反 schema",
+        "span_id": "",
+        "expected": null,
+        "actual": [
+          "sp-001"
+        ]
+      },
+      {
+        "name": "grounding",
+        "passed": false,
+        "severity": "warn",
+        "message": "2 个步骤给出结论但无观察出处",
+        "span_id": "",
+        "expected": null,
+        "actual": [
+          "sp-001",
+          "sp-002"
+        ]
+      }
+    ]
+  },
+  "attribution": {
+    "total": 15,
+    "by_code": {
+      "E2_dependency_unavailable": 6,
+      "T4_recovery_failed": 6,
+      "T2_tool_argument": 3
+    },
+    "by_family": {
+      "tool": 9,
+      "environment": 6
+    },
+    "by_fix_owner": {
+      "infra": 6,
+      "retry_policy": 6,
+      "tool_schema": 3
+    },
+    "by_family_ratio": {
+      "tool": 0.6,
+      "environment": 0.4
+    }
+  },
+  "fix_owner_distribution": {
+    "infra": 6,
+    "retry_policy": 6,
+    "tool_schema": 3
+  },
+  "failed_traces": [
+    {
+      "trace_id": "tr-287df2f3cd5e45c6",
+      "task_id": 4,
+      "primary_code": "T4_recovery_failed",
+      "primary_family": "tool",
+      "fix_owner": "retry_policy",
+      "confidence": 0.7,
+      "evidence": [
+        "重试 2 次仍未成功",
+        "最后错误 timeout",
+        "需检查是否同参数无限重试、报错后是否仍用同格式"
+      ],
+      "failed_assertions": [],
+      "step_count": 5,
+      "total_tokens": 1030
+    },
+    {
+      "trace_id": "tr-cfbbf4c2ab3f443a",
+      "task_id": 5,
+      "primary_code": "T4_recovery_failed",
+      "primary_family": "tool",
+      "fix_owner": "retry_policy",
+      "confidence": 0.7,
+      "evidence": [
+        "重试 2 次仍未成功",
+        "最后错误 crash",
+        "需检查是否同参数无限重试、报错后是否仍用同格式"
+      ],
+      "failed_assertions": [],
+      "step_count": 5,
+      "total_tokens": 1036
+    },
+    {
+      "trace_id": "tr-ed90027661d844fa",
+      "task_id": 6,
+      "primary_code": "T2_tool_argument",
+      "primary_family": "tool",
+      "fix_owner": "tool_schema",
+      "confidence": 0.85,
+      "evidence": [
+        "工具契约违规：schema_violation",
+        "入参键 []"
+      ],
+      "failed_assertions": [],
+      "step_count": 5,
+      "total_tokens": 1043
+    },
+    {
+      "trace_id": "tr-13c85f067ada449f",
+      "task_id": 9,
+      "primary_code": "T4_recovery_failed",
+      "primary_family": "tool",
+      "fix_owner": "retry_policy",
+      "confidence": 0.7,
+      "evidence": [
+        "重试 2 次仍未成功",
+        "最后错误 timeout",
+        "需检查是否同参数无限重试、报错后是否仍用同格式"
+      ],
+      "failed_assertions": [
+        "grounding"
+      ],
+      "step_count": 3,
+      "total_tokens": 285
+    },
+    {
+      "trace_id": "tr-ec7b24d82ad149d3",
+      "task_id": 10,
+      "primary_code": "T4_recovery_failed",
+      "primary_family": "tool",
+      "fix_owner": "retry_policy",
+      "confidence": 0.7,
+      "evidence": [
+        "重试 2 次仍未成功",
+        "最后错误 crash",
+        "需检查是否同参数无限重试、报错后是否仍用同格式"
+      ],
+      "failed_assertions": [
+        "grounding"
+      ],
+      "step_count": 3,
+      "total_tokens": 291
+    },
+    {
+      "trace_id": "tr-58ad48c8ffd34765",
+      "task_id": 11,
+      "primary_code": "T2_tool_argument",
+      "primary_family": "tool",
+      "fix_owner": "tool_schema",
+      "confidence": 0.85,
+      "evidence": [
+        "工具契约违规：schema_violation",
+        "入参键 []"
+      ],
+      "failed_assertions": [
+        "grounding"
+      ],
+      "step_count": 3,
+      "total_tokens": 298
+    },
+    {
+      "trace_id": "tr-7d812d99d01842da",
+      "task_id": 14,
+      "primary_code": "E2_dependency_unavailable",
+      "primary_family": "environment",
+      "fix_owner": "infra",
+      "confidence": 0.9,
+      "evidence": [
+        "工具返回异常：timeout"
+      ],
+      "failed_assertions": [],
+      "step_count": 2,
+      "total_tokens": 239
+    },
+    {
+      "trace_id": "tr-5115e78f18644d45",
+      "task_id": 15,
+      "primary_code": "E2_dependency_unavailable",
+      "primary_family": "environment",
+      "fix_owner": "infra",
+      "confidence": 0.9,
+      "evidence": [
+        "工具返回异常：crash"
+      ],
+      "failed_assertions": [],
+      "step_count": 2,
+      "total_tokens": 245
+    },
+    {
+      "trace_id": "tr-b79c0a3186ad4601",
+      "task_id": 16,
+      "primary_code": "T2_tool_argument",
+      "primary_family": "tool",
+      "fix_owner": "tool_schema",
+      "confidence": 0.85,
+      "evidence": [
+        "工具契约违规：schema_violation",
+        "入参键 []"
+      ],
+      "failed_assertions": [
+        "schema_compliance"
+      ],
+      "step_count": 2,
+      "total_tokens": 252
+    }
+  ],
+  "note": "轨迹层指标不等于端到端业务指标；评测集来源与真实覆盖度需如实标注"
+}

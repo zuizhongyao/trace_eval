@@ -1,0 +1,4437 @@
+[
+  {
+    "task_id": 73,
+    "scenario": "大促备货",
+    "tag": "normal",
+    "status": "awaiting_approval",
+    "steps": [
+      {
+        "span_id": "sp-000",
+        "agent_code": "selection",
+        "action": "挖掘潜力商品",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {},
+        "output_digest": {
+          "summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "confidence": 0.86,
+          "claims": [
+            {
+              "entity": "便携意式咖啡机",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "玻尿酸补水面膜 10 片",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "智能恒温杯垫",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "picks",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "selection",
+            "manifest": {
+              "trace_id": "T32DBED14D205",
+              "snapshot_id": "snap-8d1c9c6c18b9",
+              "role": "selection",
+              "budget": 800,
+              "tokens": 0,
+              "segments": [],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:45+00:00"
+            },
+            "snapshot_id": "snap-8d1c9c6c18b9",
+            "fingerprint": "44136fa355b3678a",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 14,
+        "tokens": 218,
+        "confidence": 0.86,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-001",
+        "agent_code": "inventory",
+        "action": "核算安全库存",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」"
+        },
+        "output_digest": {
+          "summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01",
+          "confidence": 0.9,
+          "claims": [
+            {
+              "entity": "SKU1003-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 0 < 安全 30",
+              "confidence": 0.88
+            },
+            {
+              "entity": "SKU1006-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 4 < 安全 30",
+              "confidence": 0.88
+            },
+            {
+              "entity": "SKU1010-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 6 < 安全 30",
+              "confidence": 0.88
+            }
+          ],
+          "keys": [
+            "action",
+            "claims",
+            "confidence",
+            "consumed",
+            "gaps",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "inventory",
+            "manifest": {
+              "trace_id": "T32DBED14D205",
+              "snapshot_id": "snap-5a1e08b7f572",
+              "role": "inventory",
+              "budget": 800,
+              "tokens": 18,
+              "segments": [
+                "selection.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:45+00:00"
+            },
+            "snapshot_id": "snap-5a1e08b7f572",
+            "fingerprint": "dff7d59abf4f5523",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 9,
+        "tokens": 300,
+        "confidence": 0.9,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-002",
+        "agent_code": "pricing",
+        "action": "校验毛利空间",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "inventory.summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01"
+        },
+        "output_digest": {
+          "summary": "检测到低毛利 SKU「轻氧防晒冰袖」，毛利率 65.2%，建议调至 ¥94.34",
+          "confidence": 0.78,
+          "claims": [
+            {
+              "entity": "SKU1002-01",
+              "entity_type": "sku",
+              "stance": "price_up",
+              "rationale": "毛利率 65.2% 低于类目基准",
+              "confidence": 0.75
+            }
+          ],
+          "keys": [
+            "action",
+            "claims",
+            "confidence",
+            "consumed",
+            "margin",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "pricing",
+            "manifest": {
+              "trace_id": "T32DBED14D205",
+              "snapshot_id": "snap-c1dc6cf6eb28",
+              "role": "pricing",
+              "budget": 800,
+              "tokens": 36,
+              "segments": [
+                "selection.summary",
+                "inventory.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:45+00:00"
+            },
+            "snapshot_id": "snap-c1dc6cf6eb28",
+            "fingerprint": "139613647a955e48",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 7,
+        "tokens": 186,
+        "confidence": 0.78,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-003",
+        "agent_code": "risk",
+        "action": "履约风险校验",
+        "group_no": 1,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "inventory.summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01",
+          "pricing.summary": "检测到低毛利 SKU「轻氧防晒冰袖」，毛利率 65.2%，建议调至 ¥94.34"
+        },
+        "output_digest": {
+          "summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "confidence": 0.83,
+          "claims": [
+            {
+              "entity": "AS2026103000131",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026112200254",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026101000030",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 91",
+              "confidence": 0.7
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "consumed",
+            "level",
+            "risky_orders",
+            "stale_shipments",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "risk",
+            "manifest": {
+              "trace_id": "T32DBED14D205",
+              "snapshot_id": "snap-2da84fb6263d",
+              "role": "risk",
+              "budget": 800,
+              "tokens": 61,
+              "segments": [
+                "inventory.summary",
+                "selection.summary",
+                "pricing.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:45+00:00"
+            },
+            "snapshot_id": "snap-2da84fb6263d",
+            "fingerprint": "9cdbcbed64c0d3ec",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 13,
+        "tokens": 227,
+        "confidence": 0.83,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-004",
+        "agent_code": "marketing",
+        "action": "生成活动草稿",
+        "group_no": 1,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "inventory.summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01",
+          "pricing.summary": "检测到低毛利 SKU「轻氧防晒冰袖」，毛利率 65.2%，建议调至 ¥94.34",
+          "risk.summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high"
+        },
+        "output_digest": {
+          "summary": "主力渠道为「小程序」，已生成活动草稿",
+          "confidence": 0.81,
+          "claims": [],
+          "keys": [
+            "action",
+            "channels",
+            "claims",
+            "confidence",
+            "consumed",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "marketing",
+            "manifest": {
+              "trace_id": "T32DBED14D205",
+              "snapshot_id": "snap-5ea0625b5cbd",
+              "role": "marketing",
+              "budget": 800,
+              "tokens": 82,
+              "segments": [
+                "inventory.summary",
+                "pricing.summary",
+                "risk.summary",
+                "selection.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:45+00:00"
+            },
+            "snapshot_id": "snap-5ea0625b5cbd",
+            "fingerprint": "1f57108348a81517",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 16,
+        "tokens": 287,
+        "confidence": 0.81,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      }
+    ]
+  },
+  {
+    "task_id": 74,
+    "scenario": "异常巡检",
+    "tag": "normal",
+    "status": "completed",
+    "steps": [
+      {
+        "span_id": "sp-000",
+        "agent_code": "risk",
+        "action": "扫描异常订单",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {},
+        "output_digest": {
+          "summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "confidence": 0.83,
+          "claims": [
+            {
+              "entity": "AS2026103000131",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026112200254",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026101000030",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 91",
+              "confidence": 0.7
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "consumed",
+            "level",
+            "risky_orders",
+            "stale_shipments",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "risk",
+            "manifest": {
+              "trace_id": "T849B9478F4E2",
+              "snapshot_id": "snap-99e49f80b9ca",
+              "role": "risk",
+              "budget": 800,
+              "tokens": 0,
+              "segments": [],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:45+00:00"
+            },
+            "snapshot_id": "snap-99e49f80b9ca",
+            "fingerprint": "44136fa355b3678a",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 10,
+        "tokens": 151,
+        "confidence": 0.83,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-001",
+        "agent_code": "service",
+        "action": "归因售后工单",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "risk.summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high"
+        },
+        "output_digest": {
+          "summary": "售后单 30 笔，占比 10.2%，已沉淀 3 条标准话术",
+          "confidence": 0.8,
+          "claims": [],
+          "keys": [
+            "after_sale",
+            "confidence",
+            "rate",
+            "scripts",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "service",
+            "manifest": {
+              "trace_id": "T849B9478F4E2",
+              "snapshot_id": "snap-b80baf591a6f",
+              "role": "service",
+              "budget": 800,
+              "tokens": 21,
+              "segments": [
+                "risk.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:45+00:00"
+            },
+            "snapshot_id": "snap-b80baf591a6f",
+            "fingerprint": "958dd801c79fafdb",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 5,
+        "tokens": 84,
+        "confidence": 0.8,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-002",
+        "agent_code": "inventory",
+        "action": "检查库存影响",
+        "group_no": 1,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "risk.summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "service.summary": "售后单 30 笔，占比 10.2%，已沉淀 3 条标准话术"
+        },
+        "output_digest": {
+          "summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01",
+          "confidence": 0.9,
+          "claims": [
+            {
+              "entity": "SKU1003-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 0 < 安全 30",
+              "confidence": 0.88
+            },
+            {
+              "entity": "SKU1006-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 4 < 安全 30",
+              "confidence": 0.88
+            },
+            {
+              "entity": "SKU1010-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 6 < 安全 30",
+              "confidence": 0.88
+            }
+          ],
+          "keys": [
+            "action",
+            "claims",
+            "confidence",
+            "consumed",
+            "gaps",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "inventory",
+            "manifest": {
+              "trace_id": "T849B9478F4E2",
+              "snapshot_id": "snap-b5d9cadedc30",
+              "role": "inventory",
+              "budget": 800,
+              "tokens": 40,
+              "segments": [
+                "risk.summary",
+                "service.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:45+00:00"
+            },
+            "snapshot_id": "snap-b5d9cadedc30",
+            "fingerprint": "8f2a37dc7a9718aa",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 5,
+        "tokens": 325,
+        "confidence": 0.9,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      }
+    ]
+  },
+  {
+    "task_id": 75,
+    "scenario": "日常经营复盘",
+    "tag": "normal",
+    "status": "completed",
+    "steps": [
+      {
+        "span_id": "sp-000",
+        "agent_code": "selection",
+        "action": "商品表现分析",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {},
+        "output_digest": {
+          "summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "confidence": 0.86,
+          "claims": [
+            {
+              "entity": "便携意式咖啡机",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "玻尿酸补水面膜 10 片",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "智能恒温杯垫",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "picks",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "selection",
+            "manifest": {
+              "trace_id": "T699E8BD3532B",
+              "snapshot_id": "snap-d8aafebd7e45",
+              "role": "selection",
+              "budget": 800,
+              "tokens": 0,
+              "segments": [],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:45+00:00"
+            },
+            "snapshot_id": "snap-d8aafebd7e45",
+            "fingerprint": "44136fa355b3678a",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 7,
+        "tokens": 218,
+        "confidence": 0.86,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-001",
+        "agent_code": "marketing",
+        "action": "渠道归因",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」"
+        },
+        "output_digest": {
+          "summary": "主力渠道为「小程序」，已生成活动草稿",
+          "confidence": 0.81,
+          "claims": [],
+          "keys": [
+            "action",
+            "channels",
+            "claims",
+            "confidence",
+            "consumed",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "marketing",
+            "manifest": {
+              "trace_id": "T699E8BD3532B",
+              "snapshot_id": "snap-52a937ec6c4c",
+              "role": "marketing",
+              "budget": 800,
+              "tokens": 18,
+              "segments": [
+                "selection.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:45+00:00"
+            },
+            "snapshot_id": "snap-52a937ec6c4c",
+            "fingerprint": "dff7d59abf4f5523",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 13,
+        "tokens": 168,
+        "confidence": 0.81,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-002",
+        "agent_code": "service",
+        "action": "售后归因",
+        "group_no": 1,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "marketing.summary": "主力渠道为「小程序」，已生成活动草稿"
+        },
+        "output_digest": {
+          "summary": "售后单 30 笔，占比 10.2%，已沉淀 3 条标准话术",
+          "confidence": 0.8,
+          "claims": [],
+          "keys": [
+            "after_sale",
+            "confidence",
+            "rate",
+            "scripts",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "service",
+            "manifest": {
+              "trace_id": "T699E8BD3532B",
+              "snapshot_id": "snap-b55dbda06bfd",
+              "role": "service",
+              "budget": 800,
+              "tokens": 35,
+              "segments": [
+                "marketing.summary",
+                "selection.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:45+00:00"
+            },
+            "snapshot_id": "snap-b55dbda06bfd",
+            "fingerprint": "13eaa7ed205fc5dc",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 6,
+        "tokens": 105,
+        "confidence": 0.8,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-003",
+        "agent_code": "risk",
+        "action": "风险复核",
+        "group_no": 1,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "marketing.summary": "主力渠道为「小程序」，已生成活动草稿",
+          "service.summary": "售后单 30 笔，占比 10.2%，已沉淀 3 条标准话术"
+        },
+        "output_digest": {
+          "summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "confidence": 0.83,
+          "claims": [
+            {
+              "entity": "AS2026103000131",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026112200254",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026101000030",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 91",
+              "confidence": 0.7
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "consumed",
+            "level",
+            "risky_orders",
+            "stale_shipments",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "risk",
+            "manifest": {
+              "trace_id": "T699E8BD3532B",
+              "snapshot_id": "snap-15561509d1a2",
+              "role": "risk",
+              "budget": 800,
+              "tokens": 54,
+              "segments": [
+                "service.summary",
+                "marketing.summary",
+                "selection.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:45+00:00"
+            },
+            "snapshot_id": "snap-15561509d1a2",
+            "fingerprint": "44971cf24c7dff03",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 17,
+        "tokens": 220,
+        "confidence": 0.83,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      }
+    ]
+  },
+  {
+    "task_id": 76,
+    "scenario": "大促备货",
+    "tag": "inject_timeout",
+    "status": "completed",
+    "steps": [
+      {
+        "span_id": "sp-000",
+        "agent_code": "selection",
+        "action": "挖掘潜力商品",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {},
+        "output_digest": {
+          "summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "confidence": 0.86,
+          "claims": [
+            {
+              "entity": "便携意式咖啡机",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "玻尿酸补水面膜 10 片",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "智能恒温杯垫",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "picks",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "selection",
+            "manifest": {
+              "trace_id": "TA8D5D99EF8AF",
+              "snapshot_id": "snap-093329725aec",
+              "role": "selection",
+              "budget": 800,
+              "tokens": 0,
+              "segments": [],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:46+00:00"
+            },
+            "snapshot_id": "snap-093329725aec",
+            "fingerprint": "44136fa355b3678a",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 10,
+        "tokens": 218,
+        "confidence": 0.86,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-001",
+        "agent_code": "inventory",
+        "action": "核算安全库存",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」"
+        },
+        "output_digest": {
+          "summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01",
+          "confidence": 0.9,
+          "claims": [
+            {
+              "entity": "SKU1003-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 0 < 安全 30",
+              "confidence": 0.88
+            },
+            {
+              "entity": "SKU1006-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 4 < 安全 30",
+              "confidence": 0.88
+            },
+            {
+              "entity": "SKU1010-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 6 < 安全 30",
+              "confidence": 0.88
+            }
+          ],
+          "keys": [
+            "action",
+            "claims",
+            "confidence",
+            "consumed",
+            "gaps",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "inventory",
+            "manifest": {
+              "trace_id": "TA8D5D99EF8AF",
+              "snapshot_id": "snap-262133b7e832",
+              "role": "inventory",
+              "budget": 800,
+              "tokens": 18,
+              "segments": [
+                "selection.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:46+00:00"
+            },
+            "snapshot_id": "snap-262133b7e832",
+            "fingerprint": "dff7d59abf4f5523",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 9,
+        "tokens": 300,
+        "confidence": 0.9,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-002",
+        "agent_code": "pricing",
+        "action": "校验毛利空间",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "inventory.summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01"
+        },
+        "output_digest": {
+          "summary": "检测到低毛利 SKU「轻氧防晒冰袖」，毛利率 65.2%，建议调至 ¥94.34",
+          "confidence": 0.78,
+          "claims": [
+            {
+              "entity": "SKU1002-01",
+              "entity_type": "sku",
+              "stance": "price_up",
+              "rationale": "毛利率 65.2% 低于类目基准",
+              "confidence": 0.75
+            }
+          ],
+          "keys": [
+            "action",
+            "claims",
+            "confidence",
+            "consumed",
+            "margin",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "pricing",
+            "manifest": {
+              "trace_id": "TA8D5D99EF8AF",
+              "snapshot_id": "snap-6672844e5eab",
+              "role": "pricing",
+              "budget": 800,
+              "tokens": 36,
+              "segments": [
+                "selection.summary",
+                "inventory.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:46+00:00"
+            },
+            "snapshot_id": "snap-6672844e5eab",
+            "fingerprint": "139613647a955e48",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 8,
+        "tokens": 186,
+        "confidence": 0.78,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-003",
+        "agent_code": "risk",
+        "action": "履约风险校验",
+        "group_no": 1,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "inventory.summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01",
+          "pricing.summary": "检测到低毛利 SKU「轻氧防晒冰袖」，毛利率 65.2%，建议调至 ¥94.34"
+        },
+        "output_digest": {
+          "summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "confidence": 0.83,
+          "claims": [
+            {
+              "entity": "AS2026103000131",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026112200254",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026101000030",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 91",
+              "confidence": 0.7
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "consumed",
+            "level",
+            "risky_orders",
+            "stale_shipments",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "risk",
+            "manifest": {
+              "trace_id": "TA8D5D99EF8AF",
+              "snapshot_id": "snap-9b074c9fec06",
+              "role": "risk",
+              "budget": 800,
+              "tokens": 61,
+              "segments": [
+                "inventory.summary",
+                "selection.summary",
+                "pricing.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:46+00:00"
+            },
+            "snapshot_id": "snap-9b074c9fec06",
+            "fingerprint": "9cdbcbed64c0d3ec",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 14,
+        "tokens": 227,
+        "confidence": 0.83,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-004",
+        "agent_code": "marketing",
+        "action": "生成活动草稿",
+        "group_no": 1,
+        "status": "skipped",
+        "error_class": "timeout",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "inventory.summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01",
+          "pricing.summary": "检测到低毛利 SKU「轻氧防晒冰袖」，毛利率 65.2%，建议调至 ¥94.34",
+          "risk.summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high"
+        },
+        "output_digest": {},
+        "duration_ms": 201,
+        "tokens": 103,
+        "confidence": 0.0,
+        "retry_count": 2,
+        "degraded": true,
+        "injected_kind": "timeout"
+      }
+    ]
+  },
+  {
+    "task_id": 77,
+    "scenario": "大促备货",
+    "tag": "inject_crash",
+    "status": "completed",
+    "steps": [
+      {
+        "span_id": "sp-000",
+        "agent_code": "selection",
+        "action": "挖掘潜力商品",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {},
+        "output_digest": {
+          "summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "confidence": 0.86,
+          "claims": [
+            {
+              "entity": "便携意式咖啡机",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "玻尿酸补水面膜 10 片",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "智能恒温杯垫",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "picks",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "selection",
+            "manifest": {
+              "trace_id": "TD0CE37B80282",
+              "snapshot_id": "snap-8175c4855627",
+              "role": "selection",
+              "budget": 800,
+              "tokens": 0,
+              "segments": [],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:46+00:00"
+            },
+            "snapshot_id": "snap-8175c4855627",
+            "fingerprint": "44136fa355b3678a",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 11,
+        "tokens": 218,
+        "confidence": 0.86,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-001",
+        "agent_code": "inventory",
+        "action": "核算安全库存",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」"
+        },
+        "output_digest": {
+          "summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01",
+          "confidence": 0.9,
+          "claims": [
+            {
+              "entity": "SKU1003-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 0 < 安全 30",
+              "confidence": 0.88
+            },
+            {
+              "entity": "SKU1006-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 4 < 安全 30",
+              "confidence": 0.88
+            },
+            {
+              "entity": "SKU1010-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 6 < 安全 30",
+              "confidence": 0.88
+            }
+          ],
+          "keys": [
+            "action",
+            "claims",
+            "confidence",
+            "consumed",
+            "gaps",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "inventory",
+            "manifest": {
+              "trace_id": "TD0CE37B80282",
+              "snapshot_id": "snap-aa358b0ce049",
+              "role": "inventory",
+              "budget": 800,
+              "tokens": 18,
+              "segments": [
+                "selection.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:46+00:00"
+            },
+            "snapshot_id": "snap-aa358b0ce049",
+            "fingerprint": "dff7d59abf4f5523",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 6,
+        "tokens": 300,
+        "confidence": 0.9,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-002",
+        "agent_code": "pricing",
+        "action": "校验毛利空间",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "inventory.summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01"
+        },
+        "output_digest": {
+          "summary": "检测到低毛利 SKU「轻氧防晒冰袖」，毛利率 65.2%，建议调至 ¥94.34",
+          "confidence": 0.78,
+          "claims": [
+            {
+              "entity": "SKU1002-01",
+              "entity_type": "sku",
+              "stance": "price_up",
+              "rationale": "毛利率 65.2% 低于类目基准",
+              "confidence": 0.75
+            }
+          ],
+          "keys": [
+            "action",
+            "claims",
+            "confidence",
+            "consumed",
+            "margin",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "pricing",
+            "manifest": {
+              "trace_id": "TD0CE37B80282",
+              "snapshot_id": "snap-9c086d47e989",
+              "role": "pricing",
+              "budget": 800,
+              "tokens": 36,
+              "segments": [
+                "selection.summary",
+                "inventory.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:46+00:00"
+            },
+            "snapshot_id": "snap-9c086d47e989",
+            "fingerprint": "139613647a955e48",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 7,
+        "tokens": 186,
+        "confidence": 0.78,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-003",
+        "agent_code": "risk",
+        "action": "履约风险校验",
+        "group_no": 1,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "inventory.summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01",
+          "pricing.summary": "检测到低毛利 SKU「轻氧防晒冰袖」，毛利率 65.2%，建议调至 ¥94.34"
+        },
+        "output_digest": {
+          "summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "confidence": 0.83,
+          "claims": [
+            {
+              "entity": "AS2026103000131",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026112200254",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026101000030",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 91",
+              "confidence": 0.7
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "consumed",
+            "level",
+            "risky_orders",
+            "stale_shipments",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "risk",
+            "manifest": {
+              "trace_id": "TD0CE37B80282",
+              "snapshot_id": "snap-91cd14b6f485",
+              "role": "risk",
+              "budget": 800,
+              "tokens": 61,
+              "segments": [
+                "inventory.summary",
+                "selection.summary",
+                "pricing.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:46+00:00"
+            },
+            "snapshot_id": "snap-91cd14b6f485",
+            "fingerprint": "9cdbcbed64c0d3ec",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 14,
+        "tokens": 227,
+        "confidence": 0.83,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-004",
+        "agent_code": "marketing",
+        "action": "生成活动草稿",
+        "group_no": 1,
+        "status": "skipped",
+        "error_class": "crash",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "inventory.summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01",
+          "pricing.summary": "检测到低毛利 SKU「轻氧防晒冰袖」，毛利率 65.2%，建议调至 ¥94.34",
+          "risk.summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high"
+        },
+        "output_digest": {},
+        "duration_ms": 81,
+        "tokens": 109,
+        "confidence": 0.0,
+        "retry_count": 2,
+        "degraded": true,
+        "injected_kind": "crash"
+      }
+    ]
+  },
+  {
+    "task_id": 78,
+    "scenario": "大促备货",
+    "tag": "inject_garbage",
+    "status": "completed",
+    "steps": [
+      {
+        "span_id": "sp-000",
+        "agent_code": "inventory",
+        "action": "核算安全库存",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」"
+        },
+        "output_digest": {
+          "summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01",
+          "confidence": 0.9,
+          "claims": [
+            {
+              "entity": "SKU1003-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 0 < 安全 30",
+              "confidence": 0.88
+            },
+            {
+              "entity": "SKU1006-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 4 < 安全 30",
+              "confidence": 0.88
+            },
+            {
+              "entity": "SKU1010-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 6 < 安全 30",
+              "confidence": 0.88
+            }
+          ],
+          "keys": [
+            "action",
+            "claims",
+            "confidence",
+            "consumed",
+            "gaps",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "inventory",
+            "manifest": {
+              "trace_id": "TF623A341622F",
+              "snapshot_id": "snap-423da48ff8a5",
+              "role": "inventory",
+              "budget": 800,
+              "tokens": 18,
+              "segments": [
+                "selection.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:47+00:00"
+            },
+            "snapshot_id": "snap-423da48ff8a5",
+            "fingerprint": "dff7d59abf4f5523",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 14,
+        "tokens": 300,
+        "confidence": 0.9,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-001",
+        "agent_code": "selection",
+        "action": "挖掘潜力商品",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {},
+        "output_digest": {
+          "summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "confidence": 0.86,
+          "claims": [
+            {
+              "entity": "便携意式咖啡机",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "玻尿酸补水面膜 10 片",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "智能恒温杯垫",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "picks",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "selection",
+            "manifest": {
+              "trace_id": "TF623A341622F",
+              "snapshot_id": "snap-9e8913c19808",
+              "role": "selection",
+              "budget": 800,
+              "tokens": 0,
+              "segments": [],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:47+00:00"
+            },
+            "snapshot_id": "snap-9e8913c19808",
+            "fingerprint": "44136fa355b3678a",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 15,
+        "tokens": 218,
+        "confidence": 0.86,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-002",
+        "agent_code": "pricing",
+        "action": "校验毛利空间",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "inventory.summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01"
+        },
+        "output_digest": {
+          "summary": "检测到低毛利 SKU「轻氧防晒冰袖」，毛利率 65.2%，建议调至 ¥94.34",
+          "confidence": 0.78,
+          "claims": [
+            {
+              "entity": "SKU1002-01",
+              "entity_type": "sku",
+              "stance": "price_up",
+              "rationale": "毛利率 65.2% 低于类目基准",
+              "confidence": 0.75
+            }
+          ],
+          "keys": [
+            "action",
+            "claims",
+            "confidence",
+            "consumed",
+            "margin",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "pricing",
+            "manifest": {
+              "trace_id": "TF623A341622F",
+              "snapshot_id": "snap-64995690b68f",
+              "role": "pricing",
+              "budget": 800,
+              "tokens": 36,
+              "segments": [
+                "selection.summary",
+                "inventory.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:47+00:00"
+            },
+            "snapshot_id": "snap-64995690b68f",
+            "fingerprint": "139613647a955e48",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 10,
+        "tokens": 186,
+        "confidence": 0.78,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-003",
+        "agent_code": "risk",
+        "action": "履约风险校验",
+        "group_no": 1,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "inventory.summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01",
+          "pricing.summary": "检测到低毛利 SKU「轻氧防晒冰袖」，毛利率 65.2%，建议调至 ¥94.34"
+        },
+        "output_digest": {
+          "summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "confidence": 0.83,
+          "claims": [
+            {
+              "entity": "AS2026103000131",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026112200254",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026101000030",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 91",
+              "confidence": 0.7
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "consumed",
+            "level",
+            "risky_orders",
+            "stale_shipments",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "risk",
+            "manifest": {
+              "trace_id": "TF623A341622F",
+              "snapshot_id": "snap-539d447806c6",
+              "role": "risk",
+              "budget": 800,
+              "tokens": 61,
+              "segments": [
+                "inventory.summary",
+                "selection.summary",
+                "pricing.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:47+00:00"
+            },
+            "snapshot_id": "snap-539d447806c6",
+            "fingerprint": "9cdbcbed64c0d3ec",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 34,
+        "tokens": 227,
+        "confidence": 0.83,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-004",
+        "agent_code": "marketing",
+        "action": "生成活动草稿",
+        "group_no": 1,
+        "status": "skipped",
+        "error_class": "schema_violation",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "inventory.summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01",
+          "pricing.summary": "检测到低毛利 SKU「轻氧防晒冰袖」，毛利率 65.2%，建议调至 ¥94.34",
+          "risk.summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high"
+        },
+        "output_digest": {},
+        "duration_ms": 92,
+        "tokens": 116,
+        "confidence": 0.0,
+        "retry_count": 2,
+        "degraded": true,
+        "injected_kind": "garbage"
+      }
+    ]
+  },
+  {
+    "task_id": 79,
+    "scenario": "大促备货",
+    "tag": "inject_contradiction",
+    "status": "awaiting_human",
+    "steps": [
+      {
+        "span_id": "sp-000",
+        "agent_code": "selection",
+        "action": "挖掘潜力商品",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {},
+        "output_digest": {
+          "summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "confidence": 0.86,
+          "claims": [
+            {
+              "entity": "便携意式咖啡机",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "玻尿酸补水面膜 10 片",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "智能恒温杯垫",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "picks",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "selection",
+            "manifest": {
+              "trace_id": "T0C7415223476",
+              "snapshot_id": "snap-28ef161c9ffd",
+              "role": "selection",
+              "budget": 800,
+              "tokens": 0,
+              "segments": [],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:47+00:00"
+            },
+            "snapshot_id": "snap-28ef161c9ffd",
+            "fingerprint": "44136fa355b3678a",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 12,
+        "tokens": 218,
+        "confidence": 0.86,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-001",
+        "agent_code": "inventory",
+        "action": "核算安全库存",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」"
+        },
+        "output_digest": {
+          "summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01",
+          "confidence": 0.9,
+          "claims": [
+            {
+              "entity": "SKU1003-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 0 < 安全 30",
+              "confidence": 0.88
+            },
+            {
+              "entity": "SKU1006-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 4 < 安全 30",
+              "confidence": 0.88
+            },
+            {
+              "entity": "SKU1010-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 6 < 安全 30",
+              "confidence": 0.88
+            }
+          ],
+          "keys": [
+            "action",
+            "claims",
+            "confidence",
+            "consumed",
+            "gaps",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "inventory",
+            "manifest": {
+              "trace_id": "T0C7415223476",
+              "snapshot_id": "snap-4f36b35a92fa",
+              "role": "inventory",
+              "budget": 800,
+              "tokens": 18,
+              "segments": [
+                "selection.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:47+00:00"
+            },
+            "snapshot_id": "snap-4f36b35a92fa",
+            "fingerprint": "dff7d59abf4f5523",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 8,
+        "tokens": 300,
+        "confidence": 0.9,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-002",
+        "agent_code": "pricing",
+        "action": "校验毛利空间",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "inventory.summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01"
+        },
+        "output_digest": {
+          "summary": "检测到低毛利 SKU「轻氧防晒冰袖」，毛利率 65.2%，建议调至 ¥94.34",
+          "confidence": 0.78,
+          "claims": [
+            {
+              "entity": "SKU1002-01",
+              "entity_type": "sku",
+              "stance": "price_up",
+              "rationale": "毛利率 65.2% 低于类目基准",
+              "confidence": 0.75
+            }
+          ],
+          "keys": [
+            "action",
+            "claims",
+            "confidence",
+            "consumed",
+            "margin",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "pricing",
+            "manifest": {
+              "trace_id": "T0C7415223476",
+              "snapshot_id": "snap-aaa2f874faf1",
+              "role": "pricing",
+              "budget": 800,
+              "tokens": 36,
+              "segments": [
+                "selection.summary",
+                "inventory.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:47+00:00"
+            },
+            "snapshot_id": "snap-aaa2f874faf1",
+            "fingerprint": "139613647a955e48",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 6,
+        "tokens": 186,
+        "confidence": 0.78,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-003",
+        "agent_code": "risk",
+        "action": "履约风险校验",
+        "group_no": 1,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "inventory.summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01",
+          "pricing.summary": "检测到低毛利 SKU「轻氧防晒冰袖」，毛利率 65.2%，建议调至 ¥94.34"
+        },
+        "output_digest": {
+          "summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "confidence": 0.83,
+          "claims": [
+            {
+              "entity": "AS2026103000131",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026112200254",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026101000030",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 91",
+              "confidence": 0.7
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "consumed",
+            "level",
+            "risky_orders",
+            "stale_shipments",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "risk",
+            "manifest": {
+              "trace_id": "T0C7415223476",
+              "snapshot_id": "snap-7303d529b22a",
+              "role": "risk",
+              "budget": 800,
+              "tokens": 61,
+              "segments": [
+                "inventory.summary",
+                "selection.summary",
+                "pricing.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:47+00:00"
+            },
+            "snapshot_id": "snap-7303d529b22a",
+            "fingerprint": "9cdbcbed64c0d3ec",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 10,
+        "tokens": 227,
+        "confidence": 0.83,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-004",
+        "agent_code": "marketing",
+        "action": "生成活动草稿",
+        "group_no": 1,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "inventory.summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01",
+          "pricing.summary": "检测到低毛利 SKU「轻氧防晒冰袖」，毛利率 65.2%，建议调至 ¥94.34",
+          "risk.summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high"
+        },
+        "output_digest": {
+          "summary": "",
+          "confidence": 0.55,
+          "claims": [
+            {
+              "entity": "便携意式咖啡机",
+              "entity_type": "product",
+              "stance": "clear_stock",
+              "rationale": "故障注入：与上游结论冲突",
+              "confidence": 0.55
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "marketing",
+            "manifest": {
+              "trace_id": "T0C7415223476",
+              "snapshot_id": "snap-bc680153a233",
+              "role": "marketing",
+              "budget": 800,
+              "tokens": 82,
+              "segments": [
+                "inventory.summary",
+                "pricing.summary",
+                "risk.summary",
+                "selection.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:47+00:00"
+            },
+            "snapshot_id": "snap-bc680153a233",
+            "fingerprint": "1f57108348a81517",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 3,
+        "tokens": 180,
+        "confidence": 0.55,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": "contradiction"
+      }
+    ]
+  },
+  {
+    "task_id": 80,
+    "scenario": "大促备货",
+    "tag": "inject_low_confidence",
+    "status": "completed",
+    "steps": [
+      {
+        "span_id": "sp-000",
+        "agent_code": "selection",
+        "action": "挖掘潜力商品",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {},
+        "output_digest": {
+          "summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "confidence": 0.86,
+          "claims": [
+            {
+              "entity": "便携意式咖啡机",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "玻尿酸补水面膜 10 片",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "智能恒温杯垫",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "picks",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "selection",
+            "manifest": {
+              "trace_id": "T67C0FB18649E",
+              "snapshot_id": "snap-a2a4f3ce3d0e",
+              "role": "selection",
+              "budget": 800,
+              "tokens": 0,
+              "segments": [],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:47+00:00"
+            },
+            "snapshot_id": "snap-a2a4f3ce3d0e",
+            "fingerprint": "44136fa355b3678a",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 9,
+        "tokens": 218,
+        "confidence": 0.86,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-001",
+        "agent_code": "inventory",
+        "action": "核算安全库存",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」"
+        },
+        "output_digest": {
+          "summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01",
+          "confidence": 0.9,
+          "claims": [
+            {
+              "entity": "SKU1003-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 0 < 安全 30",
+              "confidence": 0.88
+            },
+            {
+              "entity": "SKU1006-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 4 < 安全 30",
+              "confidence": 0.88
+            },
+            {
+              "entity": "SKU1010-01",
+              "entity_type": "sku",
+              "stance": "restock",
+              "rationale": "可用 6 < 安全 30",
+              "confidence": 0.88
+            }
+          ],
+          "keys": [
+            "action",
+            "claims",
+            "confidence",
+            "consumed",
+            "gaps",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "inventory",
+            "manifest": {
+              "trace_id": "T67C0FB18649E",
+              "snapshot_id": "snap-caa39999f9ad",
+              "role": "inventory",
+              "budget": 800,
+              "tokens": 18,
+              "segments": [
+                "selection.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:47+00:00"
+            },
+            "snapshot_id": "snap-caa39999f9ad",
+            "fingerprint": "dff7d59abf4f5523",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 7,
+        "tokens": 300,
+        "confidence": 0.9,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-002",
+        "agent_code": "pricing",
+        "action": "校验毛利空间",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "inventory.summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01"
+        },
+        "output_digest": {
+          "summary": "检测到低毛利 SKU「轻氧防晒冰袖」，毛利率 65.2%，建议调至 ¥94.34",
+          "confidence": 0.78,
+          "claims": [
+            {
+              "entity": "SKU1002-01",
+              "entity_type": "sku",
+              "stance": "price_up",
+              "rationale": "毛利率 65.2% 低于类目基准",
+              "confidence": 0.75
+            }
+          ],
+          "keys": [
+            "action",
+            "claims",
+            "confidence",
+            "consumed",
+            "margin",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "pricing",
+            "manifest": {
+              "trace_id": "T67C0FB18649E",
+              "snapshot_id": "snap-926e4b7ae273",
+              "role": "pricing",
+              "budget": 800,
+              "tokens": 36,
+              "segments": [
+                "selection.summary",
+                "inventory.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:47+00:00"
+            },
+            "snapshot_id": "snap-926e4b7ae273",
+            "fingerprint": "139613647a955e48",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 11,
+        "tokens": 186,
+        "confidence": 0.78,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-003",
+        "agent_code": "risk",
+        "action": "履约风险校验",
+        "group_no": 1,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "inventory.summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01",
+          "pricing.summary": "检测到低毛利 SKU「轻氧防晒冰袖」，毛利率 65.2%，建议调至 ¥94.34"
+        },
+        "output_digest": {
+          "summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "confidence": 0.83,
+          "claims": [
+            {
+              "entity": "AS2026103000131",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026112200254",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026101000030",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 91",
+              "confidence": 0.7
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "consumed",
+            "level",
+            "risky_orders",
+            "stale_shipments",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "risk",
+            "manifest": {
+              "trace_id": "T67C0FB18649E",
+              "snapshot_id": "snap-4ce69bb83740",
+              "role": "risk",
+              "budget": 800,
+              "tokens": 61,
+              "segments": [
+                "inventory.summary",
+                "selection.summary",
+                "pricing.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:48+00:00"
+            },
+            "snapshot_id": "snap-4ce69bb83740",
+            "fingerprint": "9cdbcbed64c0d3ec",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 9,
+        "tokens": 227,
+        "confidence": 0.83,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-004",
+        "agent_code": "marketing",
+        "action": "生成活动草稿",
+        "group_no": 1,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "inventory.summary": "发现 3 个 SKU 低于安全库存，最紧急 SKU1003-01",
+          "pricing.summary": "检测到低毛利 SKU「轻氧防晒冰袖」，毛利率 65.2%，建议调至 ¥94.34",
+          "risk.summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high"
+        },
+        "output_digest": {
+          "summary": "（注入）营销官 证据不足，仅给出低置信度候选结论",
+          "confidence": 0.1,
+          "claims": [],
+          "keys": [
+            "claims",
+            "confidence",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "marketing",
+            "manifest": {
+              "trace_id": "T67C0FB18649E",
+              "snapshot_id": "snap-f8312b6b3379",
+              "role": "marketing",
+              "budget": 800,
+              "tokens": 82,
+              "segments": [
+                "inventory.summary",
+                "pricing.summary",
+                "risk.summary",
+                "selection.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:48+00:00"
+            },
+            "snapshot_id": "snap-f8312b6b3379",
+            "fingerprint": "1f57108348a81517",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 3,
+        "tokens": 135,
+        "confidence": 0.1,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      }
+    ]
+  },
+  {
+    "task_id": 81,
+    "scenario": "异常巡检",
+    "tag": "inject_timeout",
+    "status": "completed",
+    "steps": [
+      {
+        "span_id": "sp-000",
+        "agent_code": "risk",
+        "action": "扫描异常订单",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {},
+        "output_digest": {
+          "summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "confidence": 0.83,
+          "claims": [
+            {
+              "entity": "AS2026103000131",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026112200254",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026101000030",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 91",
+              "confidence": 0.7
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "consumed",
+            "level",
+            "risky_orders",
+            "stale_shipments",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "risk",
+            "manifest": {
+              "trace_id": "T72D8E49BAEB4",
+              "snapshot_id": "snap-fbb9bd6e34da",
+              "role": "risk",
+              "budget": 800,
+              "tokens": 0,
+              "segments": [],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:48+00:00"
+            },
+            "snapshot_id": "snap-fbb9bd6e34da",
+            "fingerprint": "44136fa355b3678a",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 13,
+        "tokens": 151,
+        "confidence": 0.83,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-001",
+        "agent_code": "service",
+        "action": "归因售后工单",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "risk.summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high"
+        },
+        "output_digest": {
+          "summary": "售后单 30 笔，占比 10.2%，已沉淀 3 条标准话术",
+          "confidence": 0.8,
+          "claims": [],
+          "keys": [
+            "after_sale",
+            "confidence",
+            "rate",
+            "scripts",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "service",
+            "manifest": {
+              "trace_id": "T72D8E49BAEB4",
+              "snapshot_id": "snap-a132e13c19a5",
+              "role": "service",
+              "budget": 800,
+              "tokens": 21,
+              "segments": [
+                "risk.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:48+00:00"
+            },
+            "snapshot_id": "snap-a132e13c19a5",
+            "fingerprint": "958dd801c79fafdb",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 6,
+        "tokens": 84,
+        "confidence": 0.8,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-002",
+        "agent_code": "inventory",
+        "action": "检查库存影响",
+        "group_no": 1,
+        "status": "skipped",
+        "error_class": "timeout",
+        "input_payload": {
+          "risk.summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "service.summary": "售后单 30 笔，占比 10.2%，已沉淀 3 条标准话术"
+        },
+        "output_digest": {},
+        "duration_ms": 188,
+        "tokens": 50,
+        "confidence": 0.0,
+        "retry_count": 2,
+        "degraded": true,
+        "injected_kind": "timeout"
+      }
+    ]
+  },
+  {
+    "task_id": 82,
+    "scenario": "异常巡检",
+    "tag": "inject_crash",
+    "status": "completed",
+    "steps": [
+      {
+        "span_id": "sp-000",
+        "agent_code": "risk",
+        "action": "扫描异常订单",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {},
+        "output_digest": {
+          "summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "confidence": 0.83,
+          "claims": [
+            {
+              "entity": "AS2026103000131",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026112200254",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026101000030",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 91",
+              "confidence": 0.7
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "consumed",
+            "level",
+            "risky_orders",
+            "stale_shipments",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "risk",
+            "manifest": {
+              "trace_id": "T3D0F8A314A12",
+              "snapshot_id": "snap-8f8b4b7523fb",
+              "role": "risk",
+              "budget": 800,
+              "tokens": 0,
+              "segments": [],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:48+00:00"
+            },
+            "snapshot_id": "snap-8f8b4b7523fb",
+            "fingerprint": "44136fa355b3678a",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 10,
+        "tokens": 151,
+        "confidence": 0.83,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-001",
+        "agent_code": "service",
+        "action": "归因售后工单",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "risk.summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high"
+        },
+        "output_digest": {
+          "summary": "售后单 30 笔，占比 10.2%，已沉淀 3 条标准话术",
+          "confidence": 0.8,
+          "claims": [],
+          "keys": [
+            "after_sale",
+            "confidence",
+            "rate",
+            "scripts",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "service",
+            "manifest": {
+              "trace_id": "T3D0F8A314A12",
+              "snapshot_id": "snap-5c9c583d1d45",
+              "role": "service",
+              "budget": 800,
+              "tokens": 21,
+              "segments": [
+                "risk.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:48+00:00"
+            },
+            "snapshot_id": "snap-5c9c583d1d45",
+            "fingerprint": "958dd801c79fafdb",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 8,
+        "tokens": 84,
+        "confidence": 0.8,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-002",
+        "agent_code": "inventory",
+        "action": "检查库存影响",
+        "group_no": 1,
+        "status": "skipped",
+        "error_class": "crash",
+        "input_payload": {
+          "risk.summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "service.summary": "售后单 30 笔，占比 10.2%，已沉淀 3 条标准话术"
+        },
+        "output_digest": {},
+        "duration_ms": 80,
+        "tokens": 56,
+        "confidence": 0.0,
+        "retry_count": 2,
+        "degraded": true,
+        "injected_kind": "crash"
+      }
+    ]
+  },
+  {
+    "task_id": 83,
+    "scenario": "异常巡检",
+    "tag": "inject_garbage",
+    "status": "completed",
+    "steps": [
+      {
+        "span_id": "sp-000",
+        "agent_code": "risk",
+        "action": "扫描异常订单",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {},
+        "output_digest": {
+          "summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "confidence": 0.83,
+          "claims": [
+            {
+              "entity": "AS2026103000131",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026112200254",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026101000030",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 91",
+              "confidence": 0.7
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "consumed",
+            "level",
+            "risky_orders",
+            "stale_shipments",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "risk",
+            "manifest": {
+              "trace_id": "T3A2CDC7C5D6D",
+              "snapshot_id": "snap-cac30726e790",
+              "role": "risk",
+              "budget": 800,
+              "tokens": 0,
+              "segments": [],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:48+00:00"
+            },
+            "snapshot_id": "snap-cac30726e790",
+            "fingerprint": "44136fa355b3678a",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 8,
+        "tokens": 151,
+        "confidence": 0.83,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-001",
+        "agent_code": "service",
+        "action": "归因售后工单",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "risk.summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high"
+        },
+        "output_digest": {
+          "summary": "售后单 30 笔，占比 10.2%，已沉淀 3 条标准话术",
+          "confidence": 0.8,
+          "claims": [],
+          "keys": [
+            "after_sale",
+            "confidence",
+            "rate",
+            "scripts",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "service",
+            "manifest": {
+              "trace_id": "T3A2CDC7C5D6D",
+              "snapshot_id": "snap-168775171d95",
+              "role": "service",
+              "budget": 800,
+              "tokens": 21,
+              "segments": [
+                "risk.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:48+00:00"
+            },
+            "snapshot_id": "snap-168775171d95",
+            "fingerprint": "958dd801c79fafdb",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 16,
+        "tokens": 84,
+        "confidence": 0.8,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-002",
+        "agent_code": "inventory",
+        "action": "检查库存影响",
+        "group_no": 1,
+        "status": "skipped",
+        "error_class": "schema_violation",
+        "input_payload": {
+          "risk.summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "service.summary": "售后单 30 笔，占比 10.2%，已沉淀 3 条标准话术"
+        },
+        "output_digest": {},
+        "duration_ms": 80,
+        "tokens": 63,
+        "confidence": 0.0,
+        "retry_count": 2,
+        "degraded": true,
+        "injected_kind": "garbage"
+      }
+    ]
+  },
+  {
+    "task_id": 84,
+    "scenario": "异常巡检",
+    "tag": "inject_contradiction",
+    "status": "awaiting_human",
+    "steps": [
+      {
+        "span_id": "sp-000",
+        "agent_code": "risk",
+        "action": "扫描异常订单",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {},
+        "output_digest": {
+          "summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "confidence": 0.83,
+          "claims": [
+            {
+              "entity": "AS2026103000131",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026112200254",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026101000030",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 91",
+              "confidence": 0.7
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "consumed",
+            "level",
+            "risky_orders",
+            "stale_shipments",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "risk",
+            "manifest": {
+              "trace_id": "T9AA011FE6F29",
+              "snapshot_id": "snap-99ff82f48160",
+              "role": "risk",
+              "budget": 800,
+              "tokens": 0,
+              "segments": [],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:49+00:00"
+            },
+            "snapshot_id": "snap-99ff82f48160",
+            "fingerprint": "44136fa355b3678a",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 10,
+        "tokens": 151,
+        "confidence": 0.83,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-001",
+        "agent_code": "service",
+        "action": "归因售后工单",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "risk.summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high"
+        },
+        "output_digest": {
+          "summary": "售后单 30 笔，占比 10.2%，已沉淀 3 条标准话术",
+          "confidence": 0.8,
+          "claims": [],
+          "keys": [
+            "after_sale",
+            "confidence",
+            "rate",
+            "scripts",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "service",
+            "manifest": {
+              "trace_id": "T9AA011FE6F29",
+              "snapshot_id": "snap-4e514ce88dbb",
+              "role": "service",
+              "budget": 800,
+              "tokens": 21,
+              "segments": [
+                "risk.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:49+00:00"
+            },
+            "snapshot_id": "snap-4e514ce88dbb",
+            "fingerprint": "958dd801c79fafdb",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 6,
+        "tokens": 84,
+        "confidence": 0.8,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-002",
+        "agent_code": "inventory",
+        "action": "检查库存影响",
+        "group_no": 1,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "risk.summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "service.summary": "售后单 30 笔，占比 10.2%，已沉淀 3 条标准话术"
+        },
+        "output_digest": {
+          "summary": "",
+          "confidence": 0.55,
+          "claims": [
+            {
+              "entity": "AS2026103000131",
+              "entity_type": "order",
+              "stance": "ship",
+              "rationale": "故障注入：与上游结论冲突",
+              "confidence": 0.55
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "inventory",
+            "manifest": {
+              "trace_id": "T9AA011FE6F29",
+              "snapshot_id": "snap-189ad750f383",
+              "role": "inventory",
+              "budget": 800,
+              "tokens": 40,
+              "segments": [
+                "risk.summary",
+                "service.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:49+00:00"
+            },
+            "snapshot_id": "snap-189ad750f383",
+            "fingerprint": "8f2a37dc7a9718aa",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 3,
+        "tokens": 118,
+        "confidence": 0.55,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": "contradiction"
+      }
+    ]
+  },
+  {
+    "task_id": 85,
+    "scenario": "异常巡检",
+    "tag": "inject_low_confidence",
+    "status": "completed",
+    "steps": [
+      {
+        "span_id": "sp-000",
+        "agent_code": "risk",
+        "action": "扫描异常订单",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {},
+        "output_digest": {
+          "summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "confidence": 0.83,
+          "claims": [
+            {
+              "entity": "AS2026103000131",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026112200254",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026101000030",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 91",
+              "confidence": 0.7
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "consumed",
+            "level",
+            "risky_orders",
+            "stale_shipments",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "risk",
+            "manifest": {
+              "trace_id": "T80F1939A5AA6",
+              "snapshot_id": "snap-3f8424d2ff00",
+              "role": "risk",
+              "budget": 800,
+              "tokens": 0,
+              "segments": [],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:49+00:00"
+            },
+            "snapshot_id": "snap-3f8424d2ff00",
+            "fingerprint": "44136fa355b3678a",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 13,
+        "tokens": 151,
+        "confidence": 0.83,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-001",
+        "agent_code": "service",
+        "action": "归因售后工单",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "risk.summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high"
+        },
+        "output_digest": {
+          "summary": "售后单 30 笔，占比 10.2%，已沉淀 3 条标准话术",
+          "confidence": 0.8,
+          "claims": [],
+          "keys": [
+            "after_sale",
+            "confidence",
+            "rate",
+            "scripts",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "service",
+            "manifest": {
+              "trace_id": "T80F1939A5AA6",
+              "snapshot_id": "snap-dba267a0c255",
+              "role": "service",
+              "budget": 800,
+              "tokens": 21,
+              "segments": [
+                "risk.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:49+00:00"
+            },
+            "snapshot_id": "snap-dba267a0c255",
+            "fingerprint": "958dd801c79fafdb",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 8,
+        "tokens": 84,
+        "confidence": 0.8,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-002",
+        "agent_code": "inventory",
+        "action": "检查库存影响",
+        "group_no": 1,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "risk.summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "service.summary": "售后单 30 笔，占比 10.2%，已沉淀 3 条标准话术"
+        },
+        "output_digest": {
+          "summary": "（注入）库存官 证据不足，仅给出低置信度候选结论",
+          "confidence": 0.1,
+          "claims": [],
+          "keys": [
+            "claims",
+            "confidence",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "inventory",
+            "manifest": {
+              "trace_id": "T80F1939A5AA6",
+              "snapshot_id": "snap-f4c96c191e09",
+              "role": "inventory",
+              "budget": 800,
+              "tokens": 40,
+              "segments": [
+                "risk.summary",
+                "service.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:49+00:00"
+            },
+            "snapshot_id": "snap-f4c96c191e09",
+            "fingerprint": "8f2a37dc7a9718aa",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 5,
+        "tokens": 82,
+        "confidence": 0.1,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      }
+    ]
+  },
+  {
+    "task_id": 86,
+    "scenario": "日常经营复盘",
+    "tag": "inject_timeout",
+    "status": "failed",
+    "steps": [
+      {
+        "span_id": "sp-000",
+        "agent_code": "selection",
+        "action": "商品表现分析",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {},
+        "output_digest": {
+          "summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "confidence": 0.86,
+          "claims": [
+            {
+              "entity": "便携意式咖啡机",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "玻尿酸补水面膜 10 片",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "智能恒温杯垫",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "picks",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "selection",
+            "manifest": {
+              "trace_id": "T0E2BD6D6FBBD",
+              "snapshot_id": "snap-d36a37806993",
+              "role": "selection",
+              "budget": 800,
+              "tokens": 0,
+              "segments": [],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:49+00:00"
+            },
+            "snapshot_id": "snap-d36a37806993",
+            "fingerprint": "44136fa355b3678a",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 7,
+        "tokens": 218,
+        "confidence": 0.86,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-001",
+        "agent_code": "marketing",
+        "action": "渠道归因",
+        "group_no": 0,
+        "status": "failed",
+        "error_class": "timeout",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」"
+        },
+        "output_digest": {},
+        "duration_ms": 195,
+        "tokens": 25,
+        "confidence": 0.0,
+        "retry_count": 2,
+        "degraded": false,
+        "injected_kind": "timeout"
+      }
+    ]
+  },
+  {
+    "task_id": 87,
+    "scenario": "日常经营复盘",
+    "tag": "inject_crash",
+    "status": "failed",
+    "steps": [
+      {
+        "span_id": "sp-000",
+        "agent_code": "selection",
+        "action": "商品表现分析",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {},
+        "output_digest": {
+          "summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "confidence": 0.86,
+          "claims": [
+            {
+              "entity": "便携意式咖啡机",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "玻尿酸补水面膜 10 片",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "智能恒温杯垫",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "picks",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "selection",
+            "manifest": {
+              "trace_id": "T1CFD8DA1520B",
+              "snapshot_id": "snap-f2afd4571dd0",
+              "role": "selection",
+              "budget": 800,
+              "tokens": 0,
+              "segments": [],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:50+00:00"
+            },
+            "snapshot_id": "snap-f2afd4571dd0",
+            "fingerprint": "44136fa355b3678a",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 7,
+        "tokens": 218,
+        "confidence": 0.86,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-001",
+        "agent_code": "marketing",
+        "action": "渠道归因",
+        "group_no": 0,
+        "status": "failed",
+        "error_class": "crash",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」"
+        },
+        "output_digest": {},
+        "duration_ms": 70,
+        "tokens": 31,
+        "confidence": 0.0,
+        "retry_count": 2,
+        "degraded": false,
+        "injected_kind": "crash"
+      }
+    ]
+  },
+  {
+    "task_id": 88,
+    "scenario": "日常经营复盘",
+    "tag": "inject_garbage",
+    "status": "failed",
+    "steps": [
+      {
+        "span_id": "sp-000",
+        "agent_code": "selection",
+        "action": "商品表现分析",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {},
+        "output_digest": {
+          "summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "confidence": 0.86,
+          "claims": [
+            {
+              "entity": "便携意式咖啡机",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "玻尿酸补水面膜 10 片",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "智能恒温杯垫",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "picks",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "selection",
+            "manifest": {
+              "trace_id": "T12893C6942EB",
+              "snapshot_id": "snap-6541a575c03d",
+              "role": "selection",
+              "budget": 800,
+              "tokens": 0,
+              "segments": [],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:50+00:00"
+            },
+            "snapshot_id": "snap-6541a575c03d",
+            "fingerprint": "44136fa355b3678a",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 10,
+        "tokens": 218,
+        "confidence": 0.86,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-001",
+        "agent_code": "marketing",
+        "action": "渠道归因",
+        "group_no": 0,
+        "status": "failed",
+        "error_class": "schema_violation",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」"
+        },
+        "output_digest": {},
+        "duration_ms": 80,
+        "tokens": 38,
+        "confidence": 0.0,
+        "retry_count": 2,
+        "degraded": false,
+        "injected_kind": "garbage"
+      }
+    ]
+  },
+  {
+    "task_id": 89,
+    "scenario": "日常经营复盘",
+    "tag": "inject_contradiction",
+    "status": "awaiting_human",
+    "steps": [
+      {
+        "span_id": "sp-000",
+        "agent_code": "selection",
+        "action": "商品表现分析",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {},
+        "output_digest": {
+          "summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "confidence": 0.86,
+          "claims": [
+            {
+              "entity": "便携意式咖啡机",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "玻尿酸补水面膜 10 片",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "智能恒温杯垫",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "picks",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "selection",
+            "manifest": {
+              "trace_id": "T1B49470A1FF0",
+              "snapshot_id": "snap-e77bcd6376ad",
+              "role": "selection",
+              "budget": 800,
+              "tokens": 0,
+              "segments": [],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:50+00:00"
+            },
+            "snapshot_id": "snap-e77bcd6376ad",
+            "fingerprint": "44136fa355b3678a",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 7,
+        "tokens": 218,
+        "confidence": 0.86,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-001",
+        "agent_code": "marketing",
+        "action": "渠道归因",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」"
+        },
+        "output_digest": {
+          "summary": "",
+          "confidence": 0.55,
+          "claims": [
+            {
+              "entity": "便携意式咖啡机",
+              "entity_type": "product",
+              "stance": "clear_stock",
+              "rationale": "故障注入：与上游结论冲突",
+              "confidence": 0.55
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "marketing",
+            "manifest": {
+              "trace_id": "T1B49470A1FF0",
+              "snapshot_id": "snap-ca8d36d94628",
+              "role": "marketing",
+              "budget": 800,
+              "tokens": 18,
+              "segments": [
+                "selection.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:50+00:00"
+            },
+            "snapshot_id": "snap-ca8d36d94628",
+            "fingerprint": "dff7d59abf4f5523",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 5,
+        "tokens": 102,
+        "confidence": 0.55,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": "contradiction"
+      }
+    ]
+  },
+  {
+    "task_id": 90,
+    "scenario": "日常经营复盘",
+    "tag": "inject_low_confidence",
+    "status": "completed",
+    "steps": [
+      {
+        "span_id": "sp-000",
+        "agent_code": "marketing",
+        "action": "渠道归因",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」"
+        },
+        "output_digest": {
+          "summary": "（注入）营销官 证据不足，仅给出低置信度候选结论",
+          "confidence": 0.1,
+          "claims": [],
+          "keys": [
+            "claims",
+            "confidence",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "marketing",
+            "manifest": {
+              "trace_id": "TB53500B001E5",
+              "snapshot_id": "snap-9c17c3369cb7",
+              "role": "marketing",
+              "budget": 800,
+              "tokens": 18,
+              "segments": [
+                "selection.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:50+00:00"
+            },
+            "snapshot_id": "snap-9c17c3369cb7",
+            "fingerprint": "dff7d59abf4f5523",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 4,
+        "tokens": 57,
+        "confidence": 0.1,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-001",
+        "agent_code": "service",
+        "action": "售后归因",
+        "group_no": 1,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "marketing.summary": "（注入）营销官 证据不足，仅给出低置信度候选结论"
+        },
+        "output_digest": {
+          "summary": "售后单 30 笔，占比 10.2%，已沉淀 3 条标准话术",
+          "confidence": 0.8,
+          "claims": [],
+          "keys": [
+            "after_sale",
+            "confidence",
+            "rate",
+            "scripts",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "service",
+            "manifest": {
+              "trace_id": "TB53500B001E5",
+              "snapshot_id": "snap-e0fe215a3de4",
+              "role": "service",
+              "budget": 800,
+              "tokens": 40,
+              "segments": [
+                "marketing.summary",
+                "selection.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:50+00:00"
+            },
+            "snapshot_id": "snap-e0fe215a3de4",
+            "fingerprint": "66d983ba4c70d50b",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 9,
+        "tokens": 110,
+        "confidence": 0.8,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-002",
+        "agent_code": "risk",
+        "action": "风险复核",
+        "group_no": 1,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {
+          "selection.summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "marketing.summary": "（注入）营销官 证据不足，仅给出低置信度候选结论",
+          "service.summary": "售后单 30 笔，占比 10.2%，已沉淀 3 条标准话术"
+        },
+        "output_digest": {
+          "summary": "高风险订单 20 笔，超时未发货 48 笔，风险等级 high",
+          "confidence": 0.83,
+          "claims": [
+            {
+              "entity": "AS2026103000131",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026112200254",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 96",
+              "confidence": 0.7
+            },
+            {
+              "entity": "AS2026101000030",
+              "entity_type": "order",
+              "stance": "hold",
+              "rationale": "风险分 91",
+              "confidence": 0.7
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "consumed",
+            "level",
+            "risky_orders",
+            "stale_shipments",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "risk",
+            "manifest": {
+              "trace_id": "TB53500B001E5",
+              "snapshot_id": "snap-720ec99c264c",
+              "role": "risk",
+              "budget": 800,
+              "tokens": 59,
+              "segments": [
+                "service.summary",
+                "marketing.summary",
+                "selection.summary"
+              ],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:50+00:00"
+            },
+            "snapshot_id": "snap-720ec99c264c",
+            "fingerprint": "66bdfbdf8bc8a70e",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 6,
+        "tokens": 225,
+        "confidence": 0.83,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      },
+      {
+        "span_id": "sp-003",
+        "agent_code": "selection",
+        "action": "商品表现分析",
+        "group_no": 0,
+        "status": "succeeded",
+        "error_class": "",
+        "input_payload": {},
+        "output_digest": {
+          "summary": "筛出 5 个潜力品，头部为「便携意式咖啡机」",
+          "confidence": 0.86,
+          "claims": [
+            {
+              "entity": "便携意式咖啡机",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "玻尿酸补水面膜 10 片",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            },
+            {
+              "entity": "智能恒温杯垫",
+              "entity_type": "product",
+              "stance": "push",
+              "rationale": "近 60 天 281 单",
+              "confidence": 0.82
+            }
+          ],
+          "keys": [
+            "claims",
+            "confidence",
+            "picks",
+            "summary"
+          ],
+          "dropped_inputs": [],
+          "context_manifest": {
+            "agent": "selection",
+            "manifest": {
+              "trace_id": "TB53500B001E5",
+              "snapshot_id": "snap-686315f2b046",
+              "role": "selection",
+              "budget": 800,
+              "tokens": 0,
+              "segments": [],
+              "compressed": [],
+              "dropped": [],
+              "private_only": [
+                "upstream_reasoning"
+              ],
+              "policy_version": "ctx-policy-1.0",
+              "role_version": "roles-2.0",
+              "prompt_version": "prompt-2.0",
+              "model_version": "deepseek-chat",
+              "created_at": "2026-12-02T07:58:50+00:00"
+            },
+            "snapshot_id": "snap-686315f2b046",
+            "fingerprint": "44136fa355b3678a",
+            "private_only": [
+              "upstream_reasoning"
+            ],
+            "compressed": [],
+            "dropped": []
+          }
+        },
+        "duration_ms": 9,
+        "tokens": 218,
+        "confidence": 0.86,
+        "retry_count": 0,
+        "degraded": false,
+        "injected_kind": ""
+      }
+    ]
+  }
+]

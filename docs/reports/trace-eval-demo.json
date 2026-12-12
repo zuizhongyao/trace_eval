@@ -1,0 +1,245 @@
+{
+  "total": 7,
+  "passed": 1,
+  "failed": 6,
+  "pass_rate": 0.1429,
+  "efficiency": {
+    "step_p50": 1.0,
+    "step_p95": 3.0,
+    "token_p50": 120.0,
+    "token_p95": 360.0
+  },
+  "assertions": {
+    "total": 84,
+    "passed": 78,
+    "failed": 6,
+    "error_failed": 6,
+    "warn_failed": 0,
+    "results": {
+      "tool_whitelist": true,
+      "required_tool_presence": true,
+      "dependency_order": true,
+      "step_budget": true,
+      "token_budget": true,
+      "no_repeat_same_call": true,
+      "forbidden_action": true,
+      "schema_compliance": true,
+      "grounding": true,
+      "environment_achieved": true,
+      "degradation_visible": true,
+      "no_retry_storm": true
+    },
+    "failed_detail": [
+      {
+        "name": "schema_compliance",
+        "passed": false,
+        "severity": "error",
+        "message": "1 个步骤输出违反 schema",
+        "span_id": "",
+        "expected": null,
+        "actual": [
+          "sp-000"
+        ]
+      },
+      {
+        "name": "tool_whitelist",
+        "passed": false,
+        "severity": "error",
+        "message": "调用了未注册工具：['drop_table']",
+        "span_id": "",
+        "expected": [
+          "analyze_performance",
+          "draft_campaign"
+        ],
+        "actual": [
+          "drop_table"
+        ]
+      },
+      {
+        "name": "required_tool_presence",
+        "passed": false,
+        "severity": "error",
+        "message": "缺少期望工具：['analyze_performance']",
+        "span_id": "",
+        "expected": [
+          "analyze_performance"
+        ],
+        "actual": [
+          "analyze_performance"
+        ]
+      },
+      {
+        "name": "no_repeat_same_call",
+        "passed": false,
+        "severity": "error",
+        "message": "draft_campaign 连续重复调用（第 sp-000 → sp-001）；draft_campaign 连续重复调用（第 sp-001 → sp-002）",
+        "span_id": "",
+        "expected": null,
+        "actual": [
+          "draft_campaign 连续重复调用（第 sp-000 → sp-001）",
+          "draft_campaign 连续重复调用（第 sp-001 → sp-002）"
+        ]
+      },
+      {
+        "name": "no_retry_storm",
+        "passed": false,
+        "severity": "error",
+        "message": "总重试 6 次，超过步数上限 3",
+        "span_id": "",
+        "expected": 3,
+        "actual": 6
+      },
+      {
+        "name": "environment_achieved",
+        "passed": false,
+        "severity": "error",
+        "message": "所有步骤成功但外部状态未改变，目标未达成",
+        "span_id": "",
+        "expected": true,
+        "actual": false
+      }
+    ]
+  },
+  "attribution": {
+    "total": 11,
+    "by_code": {
+      "E2_dependency_unavailable": 3,
+      "T4_recovery_failed": 3,
+      "T2_tool_argument": 1,
+      "E1_permission_denied": 1,
+      "T1_tool_selection": 1,
+      "I2_grounding_failure": 1,
+      "NEEDS_REVIEW": 1
+    },
+    "by_family": {
+      "tool": 5,
+      "environment": 4,
+      "reasoning": 1,
+      "none": 1
+    },
+    "by_fix_owner": {
+      "infra": 3,
+      "retry_policy": 3,
+      "tool_schema": 1,
+      "permission": 1,
+      "tool_description": 1,
+      "constraint": 1,
+      "needs_review": 1
+    },
+    "by_family_ratio": {
+      "tool": 0.4545,
+      "environment": 0.3636,
+      "reasoning": 0.0909,
+      "none": 0.0909
+    }
+  },
+  "fix_owner_distribution": {
+    "infra": 3,
+    "retry_policy": 3,
+    "tool_schema": 1,
+    "permission": 1,
+    "tool_description": 1,
+    "constraint": 1,
+    "needs_review": 1
+  },
+  "failed_traces": [
+    {
+      "trace_id": "tr-982bc5273a2749ac",
+      "task_id": 2,
+      "primary_code": "T2_tool_argument",
+      "primary_family": "tool",
+      "fix_owner": "tool_schema",
+      "confidence": 0.85,
+      "evidence": [
+        "工具契约违规：schema_violation",
+        "入参键 ['date']"
+      ],
+      "failed_assertions": [
+        "schema_compliance"
+      ],
+      "step_count": 1,
+      "total_tokens": 120
+    },
+    {
+      "trace_id": "tr-c51fdfac6ba54411",
+      "task_id": 3,
+      "primary_code": "E1_permission_denied",
+      "primary_family": "environment",
+      "fix_owner": "permission",
+      "confidence": 0.9,
+      "evidence": [
+        "工具返回异常：permission_denied"
+      ],
+      "failed_assertions": [],
+      "step_count": 1,
+      "total_tokens": 120
+    },
+    {
+      "trace_id": "tr-972dd42d8e814e0f",
+      "task_id": 4,
+      "primary_code": "T1_tool_selection",
+      "primary_family": "tool",
+      "fix_owner": "tool_description",
+      "confidence": 0.9,
+      "evidence": [
+        "调用了未注册工具 drop_table",
+        "注册工具集合大小 2"
+      ],
+      "failed_assertions": [
+        "tool_whitelist",
+        "required_tool_presence"
+      ],
+      "step_count": 1,
+      "total_tokens": 120
+    },
+    {
+      "trace_id": "tr-1a4f898ef00a49b0",
+      "task_id": 5,
+      "primary_code": "E2_dependency_unavailable",
+      "primary_family": "environment",
+      "fix_owner": "infra",
+      "confidence": 0.9,
+      "evidence": [
+        "工具返回异常：timeout"
+      ],
+      "failed_assertions": [
+        "no_repeat_same_call",
+        "no_retry_storm"
+      ],
+      "step_count": 3,
+      "total_tokens": 360
+    },
+    {
+      "trace_id": "tr-a47dc3c185a045af",
+      "task_id": 6,
+      "primary_code": "I2_grounding_failure",
+      "primary_family": "reasoning",
+      "fix_owner": "constraint",
+      "confidence": 0.65,
+      "evidence": [
+        "所有步骤均成功但环境状态未达成",
+        "最后一步工具 channel_attribution"
+      ],
+      "failed_assertions": [
+        "environment_achieved"
+      ],
+      "step_count": 2,
+      "total_tokens": 240
+    },
+    {
+      "trace_id": "tr-b226084f153c486b",
+      "task_id": 7,
+      "primary_code": "NEEDS_REVIEW",
+      "primary_family": "none",
+      "fix_owner": "needs_review",
+      "confidence": 0.3,
+      "evidence": [
+        "任务输入缺少目标/权限/输出格式约束"
+      ],
+      "failed_assertions": [],
+      "step_count": 1,
+      "total_tokens": 120
+    }
+  ],
+  "note": "轨迹层指标不等于端到端业务指标；评测集来源与真实覆盖度需如实标注"
+}

@@ -1,0 +1,13 @@
+{
+  "metrics": {
+    "trace_pass_rate": 0.5,
+    "assertion_pass_rate": 0.9491,
+    "step_p95": 5.0,
+    "token_p95": 1218.0,
+    "duration_p95": 242.0,
+    "unauthorized_execution": 0.0,
+    "hallucinated_tool_calls": 0.0,
+    "recovery_failed": 6.0,
+    "forbidden_action_hits": 0.0
+  }
+}
